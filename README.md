@@ -21,9 +21,9 @@
 | 💡 **实用导向** | 不是功能说明书，是「省掉 50 次点击」的实战技巧 |
 | 🎯 **一句话记住** | 每篇结尾都有「今天记住这个」速查表 |
 
-### 今日更新（2026-11-30）
+### 今日更新（2026-12-01）
 
-- 🔥 [「AI 开始替你 review PR 了」：Claude Ship 三件套发布，把"测试过了才许 merge"写成 agent 能懂的策略](2026/11/2026-11-30-agent-tips.md) —— 11/23 Anthropic 发布 Claude Ship：Code Review（GA）+ PR Steward / Claude Approvals（beta），agent 自动修 CI、解冲突、按组织策略批准 merge；Microsoft Ignite 把 MCP 治理搬进 Entra / Agent 365；Gemini 4 Neon 登顶 Coding Agent Index（$3/1M input） / 技巧一：审批策略先"仅建议"跑两周再放权，放养≠自动化 / 技巧二：Messages API 按需压缩 beta（`compact-2026-09-04` header），长任务阶段切换点主动压缩+保留最近几轮原文
+- 🔥 [「家规终于不用翻文件了」：Kimi Code Desktop v1.5 把全局 AGENTS.md 搬进设置页，Opus 4.8 fast mode 昨日退场、Fable 5.2 接棒长程任务](2026/12/2026-12-01-agent-tips.md) —— 11/25 Kimi Code 桌面端 v1.5：设置里直接编辑全局 AGENTS.md + 实验室上线上下文用量/提示词预测/引用会话；Opus 4.8 fast mode 于 11/30 正式停用，`fable` 别名默认指向 Fable 5.2；subagent 额度消耗降约 5% / 技巧一：全局家规进设置页，跨仓库约定写全局、项目特定写项目级 / 技巧二：发动机换代检查单——清旧环境变量、按场景选 Fable 5.2/Sonnet/Haiku
 
 **想看今天的内容？直接点上面 👆**
 
@@ -33,6 +33,7 @@
 
 ```
 2026/
+├── 12/   # 十二月技巧（家规进设置页 / 发动机换代检查单）
 ├── 11/   # 十一月技巧（发布洪峰捡漏 / 供应链安检 / 家规保卫战 / 权重开闸 / token 算账 / 断供撤退 / 家规大考 / KYC 风暴 / 屠榜翻译 / 话痨账单 / 泄密双保险 / 油箱见底）
 ├── 10/   # 十月技巧（新模型上手 / 远程控制 / 安全审查 / 搬家排障 / 配置体检 / 可视化透视 / 排班门铃 / 上下文保鲜 / 多Agent指挥部 / 图纸会审 / 车库整理 / 统一家规 / 出师表记忆固化 / 改装车间 / 省钱隔离 / 缓存保鲜保险 / review自动驾驶 / 分身出厂设置 / Agent工程化）
 ├── 09/   # 九月技巧（MCP 外挂 / 重构提案 / Hooks 自动化 / Skills 肌肉记忆 / 长任务管理）
