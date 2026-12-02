@@ -21,9 +21,9 @@
 | 💡 **实用导向** | 不是功能说明书，是「省掉 50 次点击」的实战技巧 |
 | 🎯 **一句话记住** | 每篇结尾都有「今天记住这个」速查表 |
 
-### 今日更新（2026-12-01）
+### 今日更新（2026-12-02）
 
-- 🔥 [「家规终于不用翻文件了」：Kimi Code Desktop v1.5 把全局 AGENTS.md 搬进设置页，Opus 4.8 fast mode 昨日退场、Fable 5.2 接棒长程任务](2026/12/2026-12-01-agent-tips.md) —— 11/25 Kimi Code 桌面端 v1.5：设置里直接编辑全局 AGENTS.md + 实验室上线上下文用量/提示词预测/引用会话；Opus 4.8 fast mode 于 11/30 正式停用，`fable` 别名默认指向 Fable 5.2；subagent 额度消耗降约 5% / 技巧一：全局家规进设置页，跨仓库约定写全局、项目特定写项目级 / 技巧二：发动机换代检查单——清旧环境变量、按场景选 Fable 5.2/Sonnet/Haiku
+- 🔥 [「12月14日大限 + 话痨治理样板」：Copilot 六款模型 12/14 集体退休（Kimi K3 无继任者），DeepSeek dsh-superagent 开源了「agent 话痨治理合同」](2026/12/2026-12-02-agent-tips.md) —— Copilot 12/14 大退休：Fable 5/Haiku 4.5/Gemini 3.8 Flash/4 Argon/Grok 4.6 都有继任型号，唯独 Kimi K3 写着「待定」；别名党自动迁移、写死型号的会报错，自动化脚本一起 grep（回旋镖 11/28 直连方案）/ 技巧一：12 天大限体检——分清别名 vs 钉死、K3 用户 12 天内迁移、留一个不经过平台模型池的逃生通道 / 技巧二：抄 DeepSeek dsh-superagent 三规——行动要授权、开口要值钱、产出要回家；主动≠话痨，自治≠失联，attention 才是最大成本 / 彩蛋：Jules 12/31 前导出；TB 4.1 加进自建 eval 对照组
 
 **想看今天的内容？直接点上面 👆**
 
@@ -33,7 +33,7 @@
 
 ```
 2026/
-├── 12/   # 十二月技巧（家规进设置页 / 发动机换代检查单）
+├── 12/   # 十二月技巧（Copilot 大限体检 / 话痨治理合同 / 家规进设置页 / 发动机换代检查单）
 ├── 11/   # 十一月技巧（发布洪峰捡漏 / 供应链安检 / 家规保卫战 / 权重开闸 / token 算账 / 断供撤退 / 家规大考 / KYC 风暴 / 屠榜翻译 / 话痨账单 / 泄密双保险 / 油箱见底）
 ├── 10/   # 十月技巧（新模型上手 / 远程控制 / 安全审查 / 搬家排障 / 配置体检 / 可视化透视 / 排班门铃 / 上下文保鲜 / 多Agent指挥部 / 图纸会审 / 车库整理 / 统一家规 / 出师表记忆固化 / 改装车间 / 省钱隔离 / 缓存保鲜保险 / review自动驾驶 / 分身出厂设置 / Agent工程化）
 ├── 09/   # 九月技巧（MCP 外挂 / 重构提案 / Hooks 自动化 / Skills 肌肉记忆 / 长任务管理）
@@ -44,6 +44,7 @@
 
 **最新内容**（倒序）：
 
+- 🔥 [12-01 —「家规终于不用翻文件了」：Kimi Code Desktop v1.5 把全局 AGENTS.md 搬进设置页，Opus 4.8 fast mode 昨日退场、Fable 5.2 接棒长程任务](2026/12/2026-12-01-agent-tips.md)（11/25 Kimi Code 桌面端 v1.5：设置里直接编辑全局 AGENTS.md + 实验室上线上下文用量/提示词预测/引用会话；Opus 4.8 fast mode 于 11/30 正式停用，`fable` 别名默认指向 Fable 5.2；subagent 额度消耗降约 5% / 技巧一：全局家规进设置页，跨仓库约定写全局、项目特定写项目级 / 技巧二：发动机换代检查单——清旧环境变量、按场景选 Fable 5.2/Sonnet/Haiku）
 - 🔥 [11-30 —「AI 开始替你 review PR 了」：Claude Ship 三件套发布，把"测试过了才许 merge"写成 agent 能懂的策略](2026/11/2026-11-30-agent-tips.md)（11/23 Claude Ship：Code Review GA + PR Steward / Claude Approvals beta——agent 修 CI、解冲突、按组织策略批准 merge；官方："CC 团队大部分代码已是 Claude 写的" / 技巧一：审批策略先"仅建议"跑两周对齐率够高再自动批准，放养≠自动化 / 技巧二：Messages API 按需压缩 beta——`compact-2026-09-04` header，阶段切换点主动压缩+保留最近几轮原文，签名≠全记住 / 快讯：Gemini 4 Neon 11/18 登顶 Coding Index 58.6 分、$3/1M input 比 Carbon 便宜 32%；Ignite 把 MCP 防火墙塞进 Entra；callback 11-23"油箱见底"官方配套答案来了）
 - 🔥 [11-29 —「fast mode 末班车 + 云 agent 交钥匙」：明天 Opus 4.8 fast mode 正式移除，Cursor 让 agent 直接交付能跑的服务](2026/11/2026-11-29-agent-tips.md)（11/30 双限日：Opus 4.8 fast mode 移除报错不回退、迁 Opus 5.5；Gemini 4 Carbon 促销截止 $2/$10→$4/$20 / 技巧一：末班车体检——`claude auth status` 显 loginExpiresAt、全仓 grep `claude-opus-4-8`+`speed.*fast`；CI 读 `credential_expires_at` 设提醒、非零即失败（v2.1.314/2.1.318 修暗坑） / 技巧二：Cursor Agent SDK v0.7.1（11/20）+ Live Apps（11/5）——scaffold→Postgres→auth→部署→甩链接，企业记得收 Auto 路由权限 / 彩蛋：Jules 12/31 关停可导出；Windsurf→Devin Desktop 持续发酵；callback 11-22 Carbon 截止 + 11-24 K2 退役"回旋镖式到期"🪃）
 - 🔥 [11-28 —「供应链惊魂 + 模型自由切换」：Cursor 扩展市场被投毒 11 小时，给 agent 工具链做次安检](2026/11/2026-11-28-agent-tips.md)（10/29 篡改版 Claude Code 扩展混入 Cursor 市场：JS 加载器一启动就塞 SSH key + 开反向隧道，攻击者自己代码写崩才没大面积中招，约 5000 开发者受影响 / 技巧一：安检三件套——只认官方安装入口（curl 官方脚本/npm 官方包）、锁版本关自动升级+升级前看 changelog、定期盘查 authorized_keys 和 crontab / 技巧二：Claude Code 换模型不换工具——`~/.claude/settings.json` 写 env 接 Kimi K3.1 Pro / DeepSeek / GLM 兼容接口，`/status` 验 Base URL；⚠️ shell 里残留的 ANTHROPIC_API_KEY 优先级更高会把请求送去 Anthropic 扣美元，echo 查一下 unset 掉；Key 明文进 .gitignore / 今日一句话：工具可以混搭来源必须官方，模型可以平替密钥必须看紧）
@@ -184,7 +185,7 @@
 | Claude Code 技巧 | 标题含 "Claude" 的日报，或搜 `/claude` |
 | Cursor 技巧 | 标题含 "Cursor" 的日报，或搜 `/cursor` |
 | 上下文/防失忆 | 搜 `compact`、`summarize`、`失忆` |
-| 最新技巧 | [2026/11/](2026/11/) 目录 |
+| 最新技巧 | [2026/12/](2026/12/) 目录 |
 | 历史归档 | [2026/08/](2026/08/)、[2026/07/](2026/07/)、[2026/06/](2026/06/) |
 
 ### 方式三：本地浏览
