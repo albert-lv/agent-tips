@@ -21,8 +21,9 @@
 | 💡 **实用导向** | 不是功能说明书，是「省掉 50 次点击」的实战技巧 |
 | 🎯 **一句话记住** | 每篇结尾都有「今天记住这个」速查表 |
 
-### 今日更新（2026-12-03）
+### 今日更新（2026-12-04）
 
+- 🔥 [「终端长成 IDE 了」：Claude Code 2.1.335 点文件直接看 + Tab 补全，再给自建 agent 框架做个体检](2026/12/2026-12-04-agent-tips.md) —— 12/3 Claude Code 2.1.335：全屏终端点文件路径直接看（4 条件：全屏/非 VS Code/git 仓库/≥110 列）+ `/model` 等六命令 Tab 补全（Enter=执行输入，方向键选中才执行选项）/ 技巧一：点读机模式 review agent 改动，配合 Claude Ship 审查意见逐条点核 / 技巧二：`/claude-api harness-audit` 扫描 harness 代码里「老模型思维」——循环上限、过时 sub-agent 用法、注入式提醒，出 diff 逐条过脑再 apply；`prompt-audit` 同步升级标记坏味道 / 彩蛋：`claude mcp add --web` 终端直挂远程 MCP；auto-compact 窗口默认上移 400K（1M 模型，逐步放量）；Linux 桌面端上桌
 - 🔥 [「编码只占 2 天，剩下 18 天怎么办」：阿里云码上 2027 大会 + CLI 三强横评的双料启示](2026/12/2026-12-03-agent-tips.md) —— 阿里云 12/2 码上 2027 大会：需求到上线 20 天编码只占 2 天，AgentCore 升级 / Context Lake / AutoWonder 开源 / Qwen4-max；七牛云 12/1 三强 CLI 横评 / 技巧一：agent 终点从「写完」改成「测试过 + PR 开出来」——codex exec 进 CI、claude -p 串闭环，AutoWonder -75% 交付耗时的穷人版搭法 / 技巧二：选型对号入座——ChatGPT Plus 党走 Codex 零增量、要 MCP 生态走 Claude Code、零成本试用走 Antigravity（⚠️ 免费档条款限制第三方工具）；Codex CLI ≥0.172.0 修 resume 丢沙箱权限 / 彩蛋：Qwen4-max × Qoder Harness 端到端联合优化；AgentCore 跨 Agent 任务追踪=agent 团队的链路追踪，自建多 agent 可抄
 
 **想看今天的内容？直接点上面 👆**
@@ -33,7 +34,7 @@
 
 ```
 2026/
-├── 12/   # 十二月技巧（Copilot 大限体检 / 话痨治理合同 / 家规进设置页 / 发动机换代检查单）
+├── 12/   # 十二月技巧（点读机终端 / harness 体检 / Copilot 大限体检 / 话痨治理合同 / 家规进设置页 / 发动机换代检查单）
 ├── 11/   # 十一月技巧（发布洪峰捡漏 / 供应链安检 / 家规保卫战 / 权重开闸 / token 算账 / 断供撤退 / 家规大考 / KYC 风暴 / 屠榜翻译 / 话痨账单 / 泄密双保险 / 油箱见底）
 ├── 10/   # 十月技巧（新模型上手 / 远程控制 / 安全审查 / 搬家排障 / 配置体检 / 可视化透视 / 排班门铃 / 上下文保鲜 / 多Agent指挥部 / 图纸会审 / 车库整理 / 统一家规 / 出师表记忆固化 / 改装车间 / 省钱隔离 / 缓存保鲜保险 / review自动驾驶 / 分身出厂设置 / Agent工程化）
 ├── 09/   # 九月技巧（MCP 外挂 / 重构提案 / Hooks 自动化 / Skills 肌肉记忆 / 长任务管理）
@@ -44,6 +45,7 @@
 
 **最新内容**（倒序）：
 
+- 🔥 [12-04 —「终端长成 IDE 了」：Claude Code 2.1.335 点文件直接看 + Tab 补全，再给自建 agent 框架做个体检](2026/12/2026-12-04-agent-tips.md)（12/3 Claude Code 2.1.335 / 技巧一：点读机模式——全屏+非 VS Code+git 仓库+≥110 列，点回复里的文件路径直接看并跳行，配 Claude Ship review 逐条核；Enter=执行输入内容、方向键选中才执行选项 / 技巧二：`/claude-api harness-audit` 找 harness 代码里的老模型拐杖——循环上限、过时 sub-agent 用法、注入式提醒，出 diff 逐条过脑别全 apply；`prompt-audit` 升级标记宽泛 ask-first/无条件委派/「当已完成」坏味道 / 彩蛋：`claude mcp add --web` 终端挂远程 MCP（付费）；auto-compact 窗口默认 400K 起逐步放量+`/config` 可调；Linux `/desktop` 上桌）
 - 🔥 [12-03 —「编码只占 2 天，剩下 18 天怎么办」：阿里云码上 2027 大会 + CLI 三强横评的双料启示](2026/12/2026-12-03-agent-tips.md)（12/2 阿里云码上 2027：需求到上线 20 天编码只占 2 天，AgentCore 升级 / Context Lake / AutoWonder 开源 / Qwen4-max；12/1 七牛云 CLI 三强横评 / 技巧一：agent 终点从「写完」改成「测试过 + PR 开出来」——codex exec 进 CI + claude -p 串闭环，AutoWonder -75% 交付耗时的穷人版 / 技巧二：选型对号入座——Plus 党 Codex 零增量、MCP 党 Claude Code、白嫖党 Antigravity（⚠️ 条款限制第三方工具）；Codex CLI ≥0.172.0 修 resume 丢沙箱权限 / 彩蛋：Qwen4-max × Qoder Harness 端到端联合优化；AgentCore 跨 Agent 追踪=agent 团队链路追踪，自建可抄）
 - 🔥 [12-02 —「12月14日大限 + 话痨治理样板」：Copilot 六款模型 12/14 集体退休（Kimi K3 无继任者），DeepSeek dsh-superagent 开源了「agent 话痨治理合同」](2026/12/2026-12-02-agent-tips.md)（别名党自动迁移、写死型号的会报错，自动化脚本一起 grep / 技巧一：12 天大限体检——分清别名 vs 钉死、K3 用户 12 天内迁移、留个不经过平台模型池的逃生通道 / 技巧二：抄 dsh-superagent 三规——行动要授权、开口要值钱、产出要回家；主动≠话痨，自治≠失联，attention 才是最大成本 / 彩蛋：Jules 12/31 前导出；TB 4.1 加进自建 eval 对照组）
 - 🔥 [12-01 —「家规终于不用翻文件了」：Kimi Code Desktop v1.5 把全局 AGENTS.md 搬进设置页，Opus 4.8 fast mode 昨日退场、Fable 5.2 接棒长程任务](2026/12/2026-12-01-agent-tips.md)（11/25 Kimi Code 桌面端 v1.5：设置里直接编辑全局 AGENTS.md + 实验室上线上下文用量/提示词预测/引用会话；Opus 4.8 fast mode 于 11/30 正式停用，`fable` 别名默认指向 Fable 5.2；subagent 额度消耗降约 5% / 技巧一：全局家规进设置页，跨仓库约定写全局、项目特定写项目级 / 技巧二：发动机换代检查单——清旧环境变量、按场景选 Fable 5.2/Sonnet/Haiku）
