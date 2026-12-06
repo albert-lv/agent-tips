@@ -21,8 +21,9 @@
 | 💡 **实用导向** | 不是功能说明书，是「省掉 50 次点击」的实战技巧 |
 | 🎯 **一句话记住** | 每篇结尾都有「今天记住这个」速查表 |
 
-### 今日更新（2026-12-05）
+### 今日更新（2026-12-06）
 
+- 🔥 [「技能开始走订阅制」：Claude Code 的 Skills Over MCP 公测 + Kimi Code swarm 的工作区隔离方案](2026/12/2026-12-06-agent-tips.md) —— 11/25 Anthropic 把 Skills Over MCP 推进公测：MCP server 直接向 Claude Code 下发/更新 skill 不用重装，同日 Tasks + Elicitation GA / 技巧一：skill 当订阅内容管——团队 skill 迁内部 MCP server 自动同步，更新频率高的随工具迁、项目私有随 repo 走；公测期审批未明，装第三方 server 前读源码 / 技巧二：swarm 写操作安全姿势「读放开跑、写进隔离」——`kimi -w` 开 worktree 或 `/worktree` Ctrl+N 搬家不重来，scope 不相交才共享树，聚合报告回主线合并；`KIMI_CODE_SWARM=1` 默认开 swarm / 彩蛋：Google Modern Web Guidance（203 份指南，AI 代码通过率 52%→86%）进 Kimi Code 自带市场；Kimi Code `/import-from-cc-codex` 投诚通道呼应 12-05 Grok Build 三件套；Salesforce Agent Identity + Agent Memory 12/8 GA、Poetic 收购 Aneta 同指「多 agent 编排和记账」
 - 🔥 [「招牌换了，手艺还在」：Cursor 更名 Grok Build 的迁移组合拳 + Amazon Ergo 开放权重接入指南](2026/12/2026-12-05-agent-tips.md) —— 12/1 双炸弹：SpaceXSI 官宣 Cursor → Grok Build（Agents Window 不再依赖 VS Code、切换会话 3x 响应；TUI 接 Anthropic/Google/开源模型；code mode + workflows 数百 agent 并行出总结；dynamic memory；agent-to-agent 互喊；remote control 手机遥控）+ Amazon re:Invent 发首个开放权重 Ergo（1.1T MoE / 55B active / 1M 上下文，Bedrock $1/$3）/ 技巧一：投诚三件套——`/import-claude` 搬配置、`/resume-claude`、`/resume-codex` 续旧会话，工具切换从半天变一条命令；12/7 起 `@Cursor` → `@Build`，全团队 grep 自动化脚本 / 技巧二：Ergo 接进工具链——Claude Code 走 LiteLLM proxy、Codex/OpenCode 走 Bedrock OpenAI 兼容端点；定位批量杂活后卫别当主力，Amazon 自家表 8/9 公开 benchmark 输 K3.1 Pro，先 fixture 验货 / 彩蛋：remote control 撞车 Kimi Code SSH 远程同思路；workflow 摘要报告可抄进 swarm；Ergo 许可证 $2000 万+ API host 单独签协议
 - 🔥 [「编码只占 2 天，剩下 18 天怎么办」：阿里云码上 2027 大会 + CLI 三强横评的双料启示](2026/12/2026-12-03-agent-tips.md) —— 阿里云 12/2 码上 2027 大会：需求到上线 20 天编码只占 2 天，AgentCore 升级 / Context Lake / AutoWonder 开源 / Qwen4-max；七牛云 12/1 三强 CLI 横评 / 技巧一：agent 终点从「写完」改成「测试过 + PR 开出来」——codex exec 进 CI、claude -p 串闭环，AutoWonder -75% 交付耗时的穷人版搭法 / 技巧二：选型对号入座——ChatGPT Plus 党走 Codex 零增量、要 MCP 生态走 Claude Code、零成本试用走 Antigravity（⚠️ 免费档条款限制第三方工具）；Codex CLI ≥0.172.0 修 resume 丢沙箱权限 / 彩蛋：Qwen4-max × Qoder Harness 端到端联合优化；AgentCore 跨 Agent 任务追踪=agent 团队的链路追踪，自建多 agent 可抄
 
@@ -34,7 +35,7 @@
 
 ```
 2026/
-├── 12/   # 十二月技巧（点读机终端 / harness 体检 / Copilot 大限体检 / 话痨治理合同 / 家规进设置页 / 发动机换代检查单）
+├── 12/   # 十二月技巧（技能订阅制 / swarm 工作区隔离 / 点读机终端 / harness 体检 / Copilot 大限体检 / 话痨治理合同 / 家规进设置页 / 发动机换代检查单）
 ├── 11/   # 十一月技巧（发布洪峰捡漏 / 供应链安检 / 家规保卫战 / 权重开闸 / token 算账 / 断供撤退 / 家规大考 / KYC 风暴 / 屠榜翻译 / 话痨账单 / 泄密双保险 / 油箱见底）
 ├── 10/   # 十月技巧（新模型上手 / 远程控制 / 安全审查 / 搬家排障 / 配置体检 / 可视化透视 / 排班门铃 / 上下文保鲜 / 多Agent指挥部 / 图纸会审 / 车库整理 / 统一家规 / 出师表记忆固化 / 改装车间 / 省钱隔离 / 缓存保鲜保险 / review自动驾驶 / 分身出厂设置 / Agent工程化）
 ├── 09/   # 九月技巧（MCP 外挂 / 重构提案 / Hooks 自动化 / Skills 肌肉记忆 / 长任务管理）
@@ -44,6 +45,8 @@
 ```
 
 **最新内容**（倒序）：
+
+- 🔥 [12-06 —「技能开始走订阅制」：Claude Code 的 Skills Over MCP 公测 + Kimi Code swarm 的工作区隔离方案](2026/12/2026-12-06-agent-tips.md)（11/25 Anthropic Skills Over MCP 公测：MCP server 直接下发/更新 skill 免重装，Tasks + Elicitation 同天 GA / 技巧一：团队 skill 迁内部 MCP server 自动同步；更新频率高随工具迁、项目私有随 repo 走；公测期审批未明装前读源码 / 技巧二：swarm 写操作「读放开跑、写进隔离」——`kimi -w` 或 `/worktree` Ctrl+N 搬家不重来；scope 不相交才共享树；`KIMI_CODE_SWARM=1` 默认开 swarm / 彩蛋：Modern Web Guidance 203 份指南进 Kimi 市场（通过率 52%→86%）；`/import-from-cc-codex` 投诚通道呼应 12-05；Salesforce Agent Identity + Memory 12/8 GA、Poetic 收 Aneta 同指多 agent 编排记账）
 
 - 🔥 [12-05 —「招牌换了，手艺还在」：Cursor 更名 Grok Build 迁移组合拳 + Amazon Ergo 开放权重接入指南](2026/12/2026-12-05-agent-tips.md)（12/1 SpaceXSI 官宣 Cursor→Grok Build：Agents Window 不再依赖 VS Code、3x 响应；TUI 接 Anthropic/Google/开源；code mode+workflows 数百 agent 并行出总结；dynamic memory；agent-to-agent 互喊；remote control 手机遥控 / 同天 Amazon re:Invent 发 Ergo：1.1T MoE 55B active、1M 上下文、首个开放权重，Bedrock $1/$3 / 技巧一：投诚三件套 `/import-claude` 搬配置 + `/resume-claude` + `/resume-codex` 续旧会话；12/7 `@Cursor`→`@Build` 全团队 grep cron·CI / 技巧二：Ergo 接入——CC 走 LiteLLM proxy、Codex/OpenCode 走 OpenAI 兼容端点；定位批量杂活后卫，Amazon 自家表 8/9 公开 benchmark 输 K3.1 Pro 先 fixture 验货 / 彩蛋：remote control 撞车 Kimi Code SSH 同思路；workflow 摘要报告可抄进 swarm；Ergo 许可证 $2000 万+ API host 单独签）
 - 🔥 [12-03 —「编码只占 2 天，剩下 18 天怎么办」：阿里云码上 2027 大会 + CLI 三强横评的双料启示](2026/12/2026-12-03-agent-tips.md)（12/2 阿里云码上 2027：需求到上线 20 天编码只占 2 天，AgentCore 升级 / Context Lake / AutoWonder 开源 / Qwen4-max；12/1 七牛云 CLI 三强横评 / 技巧一：agent 终点从「写完」改成「测试过 + PR 开出来」——codex exec 进 CI + claude -p 串闭环，AutoWonder -75% 交付耗时的穷人版 / 技巧二：选型对号入座——Plus 党 Codex 零增量、MCP 党 Claude Code、白嫖党 Antigravity（⚠️ 条款限制第三方工具）；Codex CLI ≥0.172.0 修 resume 丢沙箱权限 / 彩蛋：Qwen4-max × Qoder Harness 端到端联合优化；AgentCore 跨 Agent 追踪=agent 团队链路追踪，自建可抄）
