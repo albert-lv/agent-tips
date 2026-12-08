@@ -21,12 +21,13 @@
 | 💡 **实用导向** | 不是功能说明书，是「省掉 50 次点击」的实战技巧 |
 | 🎯 **一句话记住** | 每篇结尾都有「今天记住这个」速查表 |
 
-### 今日更新（2026-12-07）
+### 今日更新（2026-12-08）
 
+- 🔥 [「钩子从旁观到改剧本」：Kimi Code 2.9.0 让 hook 伸手改写工具调用，Claude Code 给 code review 立了家规](2026/12/2026-12-08-agent-tips.md) —— 12/3 Kimi Code 2.9.0 本月最大更新：外部 hooks 可返回结构化 `hookSpecificOutput`——SessionStart 的 `additionalContext` 注入模型可见但 UI 不显示的上下文（新的可控注入通道）、PreToolUse 的 `updatedInput` 执行前改写工具参数（如强制 Bash 加 `timeout 60`）、PostToolUse 的 `updatedToolOutput` 替换结果（脱敏）、Stop payload 带 `response_text`/`transcript_path`/`stop_hook_active` / 技巧二：Claude Code v2.1.333→334 悄悄支持 `REVIEW.md`——root 级 + folder 级，团队 review 红线文件化，`/code-review` 自动加载；AGENTS.md 管「怎么写」、REVIEW.md 管「怎么挑」；Kimi 组织策略目录 `/etc/kimi/code` 企业级下发家规——规范正从 prompt 软约束变成文件系统硬资产 / 彩蛋：Salesforce Agent Identity + Agent Memory 12/4 GA（工牌落地，Coworker 破 18.5 万用户）；Copilot 12/14 退休倒计时 6 天；`/lab` 重组 Beta/Experimental 两层，TUI 默认全屏可切回
 - 🔥 [「一行装插件，报错不装死」：Claude Code 2.1.337 给插件生态松了绑，也给无人值守脚本上了弦](2026/12/2026-12-07-agent-tips.md) —— 12/4 Claude Code 三连发（v2.1.335→337）：`/plugin install owner/repo` 一句话装插件即用、`git@`/`https://` 三形态、热加载免 `/reload-plugins`；skill 可「Run in background」（frontmatter `background: false` 留原位）/ 技巧二：auto 模式校验不了的操作，`claude -p` 与 SDK 现在 `is_error: true` + exit 1 fail-closed——CI·cron·Action 今天就去查 exit code 处理与报警链路，旧行为用 `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` 退回；顺带 grep `--allowedTools` 多引号写法（2.1.333 拒启动）与旧工具名/裸 `*`（2.1.337 已修）/ 彩蛋：卸载要 `claude plugin uninstall` + 重启会话；装前读 `hooks/`、`.mcp.json`、`bin/`；v2.1.335 的 `claude mcp add --web` 远程 MCP 一条龙
 - 🔥 [「技能开始走订阅制」：Claude Code 的 Skills Over MCP 公测 + Kimi Code swarm 的工作区隔离方案](2026/12/2026-12-06-agent-tips.md) —— 11/25 Anthropic 把 Skills Over MCP 推进公测：MCP server 直接向 Claude Code 下发/更新 skill 不用重装，同日 Tasks + Elicitation GA / 技巧一：skill 当订阅内容管——团队 skill 迁内部 MCP server 自动同步，更新频率高的随工具迁、项目私有随 repo 走；公测期审批未明，装第三方 server 前读源码 / 技巧二：swarm 写操作安全姿势「读放开跑、写进隔离」——`kimi -w` 开 worktree 或 `/worktree` Ctrl+N 搬家不重来，scope 不相交才共享树，聚合报告回主线合并；`KIMI_CODE_SWARM=1` 默认开 swarm / 彩蛋：Google Modern Web Guidance（203 份指南，AI 代码通过率 52%→86%）进 Kimi Code 自带市场；Kimi Code `/import-from-cc-codex` 投诚通道呼应 12-05 Grok Build 三件套；Salesforce Agent Identity + Agent Memory 12/8 GA、Poetic 收购 Aneta 同指「多 agent 编排和记账」
 - 🔥 [「招牌换了，手艺还在」：Cursor 更名 Grok Build 的迁移组合拳 + Amazon Ergo 开放权重接入指南](2026/12/2026-12-05-agent-tips.md) —— 12/1 双炸弹：SpaceXSI 官宣 Cursor → Grok Build（Agents Window 不再依赖 VS Code、切换会话 3x 响应；TUI 接 Anthropic/Google/开源模型；code mode + workflows 数百 agent 并行出总结；dynamic memory；agent-to-agent 互喊；remote control 手机遥控）+ Amazon re:Invent 发首个开放权重 Ergo（1.1T MoE / 55B active / 1M 上下文，Bedrock $1/$3）/ 技巧一：投诚三件套——`/import-claude` 搬配置、`/resume-claude`、`/resume-codex` 续旧会话，工具切换从半天变一条命令；12/7 起 `@Cursor` → `@Build`，全团队 grep 自动化脚本 / 技巧二：Ergo 接进工具链——Claude Code 走 LiteLLM proxy、Codex/OpenCode 走 Bedrock OpenAI 兼容端点；定位批量杂活后卫别当主力，Amazon 自家表 8/9 公开 benchmark 输 K3.1 Pro，先 fixture 验货 / 彩蛋：remote control 撞车 Kimi Code SSH 远程同思路；workflow 摘要报告可抄进 swarm；Ergo 许可证 $2000 万+ API host 单独签协议
-- 🔥 [「编码只占 2 天，剩下 18 天怎么办」：阿里云码上 2027 大会 + CLI 三强横评的双料启示](2026/12/2026-12-03-agent-tips.md) —— 阿里云 12/2 码上 2027 大会：需求到上线 20 天编码只占 2 天，AgentCore 升级 / Context Lake / AutoWonder 开源 / Qwen4-max；七牛云 12/1 三强 CLI 横评 / 技巧一：agent 终点从「写完」改成「测试过 + PR 开出来」——codex exec 进 CI、claude -p 串闭环，AutoWonder -75% 交付耗时的穷人版搭法 / 技巧二：选型对号入座——ChatGPT Plus 党走 Codex 零增量、要 MCP 生态走 Claude Code、零成本试用走 Antigravity（⚠️ 免费档条款限制第三方工具）；Codex CLI ≥0.172.0 修 resume 丢沙箱权限 / 彩蛋：Qwen4-max × Qoder Harness 端到端联合优化；AgentCore 跨 Agent 任务追踪=agent 团队的链路追踪，自建多 agent 可抄
+
 
 **想看今天的内容？直接点上面 👆**
 
@@ -36,7 +37,7 @@
 
 ```
 2026/
-├── 12/   # 十二月技巧（技能订阅制 / swarm 工作区隔离 / 点读机终端 / harness 体检 / Copilot 大限体检 / 话痨治理合同 / 家规进设置页 / 发动机换代检查单）
+├── 12/   # 十二月技巧（钩子改剧本 / 技能订阅制 / swarm 工作区隔离 / 点读机终端 / harness 体检 / Copilot 大限体检 / 话痨治理合同 / 家规进设置页 / 发动机换代检查单）
 ├── 11/   # 十一月技巧（发布洪峰捡漏 / 供应链安检 / 家规保卫战 / 权重开闸 / token 算账 / 断供撤退 / 家规大考 / KYC 风暴 / 屠榜翻译 / 话痨账单 / 泄密双保险 / 油箱见底）
 ├── 10/   # 十月技巧（新模型上手 / 远程控制 / 安全审查 / 搬家排障 / 配置体检 / 可视化透视 / 排班门铃 / 上下文保鲜 / 多Agent指挥部 / 图纸会审 / 车库整理 / 统一家规 / 出师表记忆固化 / 改装车间 / 省钱隔离 / 缓存保鲜保险 / review自动驾驶 / 分身出厂设置 / Agent工程化）
 ├── 09/   # 九月技巧（MCP 外挂 / 重构提案 / Hooks 自动化 / Skills 肌肉记忆 / 长任务管理）
