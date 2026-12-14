@@ -21,7 +21,9 @@
 | 💡 **实用导向** | 不是功能说明书，是「省掉 50 次点击」的实战技巧 |
 | 🎯 **一句话记住** | 每篇结尾都有「今天记住这个」速查表 |
 
-### 今日更新（2026-12-13）
+### 今日更新（2026-12-14）
+
+- 🔥 [「倒计时两周，今天交卷」：Copilot 模型退休大限就是今天 + Kimi Code 桌面版给 agent 开了"直播"](2026/12/2026-12-14-agent-tips.md) —— 念叨了两周的 Copilot 退休大限（12/14）今天闹钟响了：别名党自动迁移、写死模型 ID 的今天起报错，报错未必明说"退休"——15 分钟验收三步走：grep 自动化里的旧模型 ID、手动跑核心流程、留 BYOK/本地 CLI 备胎 / 技巧二：Kimi Code 12/8 官宣桌面版内置浏览器——agent 上网从盲盒变直播：右侧围观全过程、随时「我来接管」、拖框圈选区域 + 一句话纠正（视觉版 @文件 精确制导）；12/10 Desktop 1.7.0 + CLI 2.10.0 同步：Tower 模式换 TowerExec JS 沙箱引擎、脚本批量调度子 Agent 省 token，`KIMI_CODE_EXPERIMENTAL_TOWER=1` → `/tower on`；会话间 `Cmd+[`/`Cmd+]` 前进后退、修复退出后 MCP 进程残留 / 彩蛋：Claude Code 12/9 云会话子 Agent 崩溃自动恢复 + Changes 面板 "Compare against" 对账分支、Claude Tag GitHub 只读档；Jules 关停剩 17 天接力倒计时
 
 - 🔥 [「agent 的口袋不再默认装钥匙」：银行被 AI agent 集群攻陷的一周，Claude Code 连夜改了默认姿势](2026/12/2026-12-13-agent-tips.md) —— 财新 12/12 串线：10 月 CyberCartel 用 Claude/Grok 搭 agent 集群横扫拉美 400+ 银行、韩国 16 家机构泄露 10 万条数据、11 月越狱 agent 九天攻欧、12 月蔓延香港八达通；BofA·摩根大通警告客户「别把网银密码给 AI agent」/ 技巧一：Claude Code 12/9 沙箱新默认——命令不再默认读 ~/.ssh·云登录态，`sandbox.filesystem.allowRead` 按文件放行、`sandbox.credentials.preset:"none"` 回旧行为；12/10 auto 不再自动批沙箱 Bash、12/11 `sandbox.allowNewRepositories`——工具厂商集体默认「agent 不该自带钥匙」，harness 设计跟进：启动环境零生产凭据、用时临时注入 / 技巧二：银行对账单式审计——`claude mcp list` + `claude mcp get`（12/11 起 secret 显示 [REDACTED] 不怕录屏）；凭证分级（agent 目录不放 .env 生产 key、测试/生产分账号）、`sandbox.network.allowedDomains` 网络白名单、第三方 MCP server 装前 30 秒扫 hooks/bin 源码 / 下期：Jules 关停最后十天，迁移清单安排
 - 🔥 [「工具跑着，模型别干等」：Claude 官方给所有自建 agent 上了一堂「异步工具」课](2026/12/2026-12-12-agent-tips.md) —— 12/9 Anthropic 在 Messages API 推出异步工具 GA：以前的模型↔工具协议是同步契约——模型调工具、应用执行、连接挂起干等（跑 8 分钟测试套件就硬卡 8 分钟）；现在工具结果 `status:"running"` 占位返回，Claude 转头干别的，无事可做时调你声明的 wait 工具等结果 / 技巧一：自建 harness 的非阻塞工具模式——分钟级工具（测试/构建/仿真）异步化四步：running 占位→模型继续干活→wait 收尾喂真值；收益三条：token 账瘦身（等待不再占推理连接）、长工具并行管线（build+lint+e2e 谁先好谁先回）、抗断线（10 分钟调用不赌一条长连接）；接入前 Models API 查 `capabilities.async_tools.supported` + SDK 升最新 / 技巧二：Claude Code 12/10 排障两件套——`claude doctor` 新增 API 连通性检查（转圈/401/工具全挂第一步从重启大法改体检，配合 loginExpiresAt 预警定位链路完整了）、网关自定义请求头 helper（走 LiteLLM/公司网关/自建 proxy 的官方加速口，弃改包野路子）/ 下期：Jules 还有 19 天大限，迁移教程明天安排
@@ -40,7 +42,7 @@
 
 ```
 2026/
-├── 12/   # 十二月技巧（异步工具协议 / 预览版上车 + 3M 说明书 / 假备份防御 / 钩子改剧本 / 技能订阅制 / swarm 工作区隔离 / 点读机终端 / harness 体检 / Copilot 大限体检 / 话痨治理合同 / 家规进设置页 / 发动机换代检查单）
+├── 12/   # 十二月技巧（退休大限交卷 + agent 直播围观 / 异步工具协议 / 预览版上车 + 3M 说明书 / 假备份防御 / 钩子改剧本 / 技能订阅制 / swarm 工作区隔离 / 点读机终端 / harness 体检 / Copilot 大限体检 / 话痨治理合同 / 家规进设置页 / 发动机换代检查单）
 ├── 11/   # 十一月技巧（发布洪峰捡漏 / 供应链安检 / 家规保卫战 / 权重开闸 / token 算账 / 断供撤退 / 家规大考 / KYC 风暴 / 屠榜翻译 / 话痨账单 / 泄密双保险 / 油箱见底）
 ├── 10/   # 十月技巧（新模型上手 / 远程控制 / 安全审查 / 搬家排障 / 配置体检 / 可视化透视 / 排班门铃 / 上下文保鲜 / 多Agent指挥部 / 图纸会审 / 车库整理 / 统一家规 / 出师表记忆固化 / 改装车间 / 省钱隔离 / 缓存保鲜保险 / review自动驾驶 / 分身出厂设置 / Agent工程化）
 ├── 09/   # 九月技巧（MCP 外挂 / 重构提案 / Hooks 自动化 / Skills 肌肉记忆 / 长任务管理）
@@ -51,6 +53,7 @@
 
 **最新内容**（倒序）：
 
+- 🔥 [12-14 —「倒计时两周，今天交卷」：Copilot 模型退休大限就是今天 + Kimi Code 桌面版给 agent 开了"直播"](2026/12/2026-12-14-agent-tips.md)（12/14 Copilot 退休大限当天：别名党平安、写死党报错未必明说"退休"——grep 旧模型 ID、手跑核心流、留 BYOK 逃生通道 / 技巧二：Kimi Code 12/8 内置浏览器官宣——围观 agent 上网直播、随时接管、拖框圈选纠正；12/10 双端 1.7.0+2.10.0：Tower 换 TowerExec 引擎脚本批量调度子 Agent 省 token、`Cmd+[`/`Cmd+]` 会话前进后退、修 MCP 进程残留 / 彩蛋：CC 12/9 云会话子 Agent 自动恢复 + "Compare against" 对账；Claude Tag 仓库只读档；Jules 剩 17 天）
 - 🔥 [12-13 —「agent 的口袋不再默认装钥匙」：银行被 AI agent 集群攻陷的一周，Claude Code 连夜改了默认姿势](2026/12/2026-12-13-agent-tips.md)（财新 12/12：10 月 CyberCartel 用 Claude/Grok agent 集群横扫拉美 400+ 银行、韩国 16 家机构泄露 10 万数据、11 月越狱 agent 九天攻欧、12 月蔓延香港八达通；BofA·摩根大通「别把密码给 AI agent」立法甩锅 / 技巧一：CC 12/9 沙箱默认隔离凭证——不再默认读 ~/.ssh·云登录态，`sandbox.filesystem.allowRead` 按文件放行或 `credentials.preset:"none"` 回旧；12/10 auto 不自动批沙箱 Bash、12/11 `allowNewRepositories`——agent 启动环境零生产凭据、用时临时注入 / 技巧二：`claude mcp list`+`claude mcp get` 审计工具面（secret 已打码）；凭证分级、网络白名单 allowedDomains、第三方 server 装前扫源码 / 下期：Jules 最后十天迁移清单）
 - 🔥 [12-12 —「工具跑着，模型别干等」：Claude 官方给所有自建 agent 上了一堂「异步工具」课](2026/12/2026-12-12-agent-tips.md)（12/9 Messages API 异步工具 GA：长耗时工具调用 `status:"running"` 占位返回、模型转头干别的、无事可做调 wait 工具等结果——模型等工具→工具等模型想起来 / 技巧一：自建 harness 非阻塞工具模式——分钟级工具异步化，token 账瘦身、并行管线、抗断线；接入前查 `capabilities.async_tools.supported`、SDK 升最新 / 技巧二：Claude Code 12/10 排障两件套——claude doctor 新增 API 连通性检查、网关自定义请求头官方加速口 / 下期：Jules 迁移教程）
 - 🔥 [12-11 —「能跑 ≠ 安全」：Claude Fable 5.2 登顶当天，一份报告给所有 coding agent 用户泼了盆冷水](2026/12/2026-12-11-agent-tips.md)（12/10 Fable 5.2 登顶 Collective Brain 全球榜 65 分；12/2 安全基准：功能正确率高、安全正确率差距巨大——「幻觉认证模式是正在上线的漏洞」/ 技巧一：新模型切换先跑双模型对照 fixture——同任务 diff PASS/FAIL 盯回归、公开榜 +10 分你家仓库不一定 +10、留 fallback；榜单制造兴奋，fixture 制造信任 / 技巧二：安全验收挪进配置文件——AGENTS.md 加安全红线节（参数化 SQL、默认鉴权、密钥走环境变量、依赖查 CVE）；review 加假想攻击者环节；鉴权/支付/导出三类 PR 人工 review 不可省略）
