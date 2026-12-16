@@ -21,8 +21,9 @@
 | 💡 **实用导向** | 不是功能说明书，是「省掉 50 次点击」的实战技巧 |
 | 🎯 **一句话记住** | 每篇结尾都有「今天记住这个」速查表 |
 
-### 今日更新（2026-12-15）
+### 今日更新（2026-12-16）
 
+- 🔥 [「借来的 key 开始被拒载」：Claude 云沙箱昨天悄悄收紧 + Kimi Code 的"远程干活、本地挂机"组合拳](2026/12/2026-12-16-agent-tips.md) —— 12/15 Anthropic 平台更新埋了条易滑过去的：Managed Agents 云沙箱（`limited` 网络）里揣**别的组织** key/token 的调用开始被拒，且**错误分批 reach**——今天没坏不代表明天不坏 / 技巧一：15 分钟自查——沙箱 env 里 grep 外来 key、key 归位于所属 org；长期正解是 12/8 的 workload authorization grants：agent 以自己身份拿 OAuth token 调 MCP，secret 不落地，呼应「默认零凭据」大棋 / 技巧二：Kimi Code 远程组合拳——12/8 Remote SSH（会话跑远程开发机，合盖断网照跑）+ 1.6.0 独立 git worktree（两 agent 并行改一仓库互不踩，按 worktree 提 PR），本地笔记本降级为"遥控器屏" / 彩蛋：12/16 今天 API tracing 连 advisor 内部调用 + compaction token 都能追（压缩烧钱不再是黑盒）；Terraform provider 破坏性更新（string 当 object 比较**不报错**可能静默删资源）；MCP 调用全链路 span；Jules 剩 15 天
 - 🔥 [「Cursor 没了，但也没完全没」：改名 Grok Build 两周后的迁移体检单 + GPT-6.3 Astra 空降默认位](2026/12/2026-12-15-agent-tips.md) —— 11/30 Cursor 正式更名 Grok Build，两周后第一波阵痛期：12/7 起 `@Cursor` 改口 `@Build`（CLI/API 的 `agent` 调用不受影响）、多人 cloud agent 换「团队服务账号」户口——个人 secrets/文件/skills 不再加载要迁团队配置、谁指挥谁认证谁买单 / 订阅隐形分界在 Premium（$30）：以下只能用 Grok 自家模型，Claude/Gemini 等第三方要 Premium 起按 API 牌价另算；legacy 老套餐不强制迁移但续费前算一笔 / 技巧二：12/11 GPT-6.3 Astra 同一天空降 Codex 默认模型 + Copilot GA——脚本不 pin 模型等于把方向盘交给别人，`codex exec --cloud` 脚本化返 JSON 可进 CI（旧 `codex cloud` 已删）；Copilot 按模型 token + 按人 PR 指标上线，ROI 别再拍脑袋 / 彩蛋：Amazon Ergo 1.1T 开权（626GB 起步看看就好）、Claude Code 2.1.346 沙箱连自身程序都只读 `npm ci` 挪沙箱外、Jules 剩 16 天、12/30 Copilot 计费切换倒计时
 
 - 🔥 [「倒计时两周，今天交卷」：Copilot 模型退休大限就是今天 + Kimi Code 桌面版给 agent 开了"直播"](2026/12/2026-12-14-agent-tips.md) —— 念叨了两周的 Copilot 退休大限（12/14）今天闹钟响了：别名党自动迁移、写死模型 ID 的今天起报错，报错未必明说"退休"——15 分钟验收三步走：grep 自动化里的旧模型 ID、手动跑核心流程、留 BYOK/本地 CLI 备胎 / 技巧二：Kimi Code 12/8 官宣桌面版内置浏览器——agent 上网从盲盒变直播：右侧围观全过程、随时「我来接管」、拖框圈选区域 + 一句话纠正（视觉版 @文件 精确制导）；12/10 Desktop 1.7.0 + CLI 2.10.0 同步：Tower 模式换 TowerExec JS 沙箱引擎、脚本批量调度子 Agent 省 token，`KIMI_CODE_EXPERIMENTAL_TOWER=1` → `/tower on`；会话间 `Cmd+[`/`Cmd+]` 前进后退、修复退出后 MCP 进程残留 / 彩蛋：Claude Code 12/9 云会话子 Agent 崩溃自动恢复 + Changes 面板 "Compare against" 对账分支、Claude Tag GitHub 只读档；Jules 关停剩 17 天接力倒计时
@@ -42,7 +43,7 @@
 
 ```
 2026/
-├── 12/   # 十二月技巧（退休大限交卷 + agent 直播围观 / 异步工具协议 / 预览版上车 + 3M 说明书 / 假备份防御 / 钩子改剧本 / 技能订阅制 / swarm 工作区隔离 / 点读机终端 / harness 体检 / Copilot 大限体检 / 话痨治理合同 / 家规进设置页 / 发动机换代检查单）
+├── 12/   # 十二月技巧（沙箱拒载 + 远程挂机 / 退休大限交卷 + agent 直播围观 / 异步工具协议 / 预览版上车 + 3M 说明书 / 假备份防御 / 钩子改剧本 / 技能订阅制 / swarm 工作区隔离 / 点读机终端 / harness 体检 / Copilot 大限体检 / 话痨治理合同 / 家规进设置页 / 发动机换代检查单）
 ├── 11/   # 十一月技巧（发布洪峰捡漏 / 供应链安检 / 家规保卫战 / 权重开闸 / token 算账 / 断供撤退 / 家规大考 / KYC 风暴 / 屠榜翻译 / 话痨账单 / 泄密双保险 / 油箱见底）
 ├── 10/   # 十月技巧（新模型上手 / 远程控制 / 安全审查 / 搬家排障 / 配置体检 / 可视化透视 / 排班门铃 / 上下文保鲜 / 多Agent指挥部 / 图纸会审 / 车库整理 / 统一家规 / 出师表记忆固化 / 改装车间 / 省钱隔离 / 缓存保鲜保险 / review自动驾驶 / 分身出厂设置 / Agent工程化）
 ├── 09/   # 九月技巧（MCP 外挂 / 重构提案 / Hooks 自动化 / Skills 肌肉记忆 / 长任务管理）
