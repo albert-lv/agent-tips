@@ -21,8 +21,9 @@
 | 💡 **实用导向** | 不是功能说明书，是「省掉 50 次点击」的实战技巧 |
 | 🎯 **一句话记住** | 每篇结尾都有「今天记住这个」速查表 |
 
-### 今日更新（2026-12-16）
+### 今日更新（2026-12-17）
 
+- 🔥 [「agent 从「轮询」变「订阅」」：Claude Code 三连发里最被低估的一条 + 明天 Kimi K3 空降 GitHub Copilot](2026/12/2026-12-17-agent-tips.md) —— 12/15 Anthropic 三条更新齐发：Claude Code 语音对话 beta（网页/桌面）+ Desktop SSH 会话 GA + MCP events beta（12/14）/ 技巧一：SSH GA + 语音叠成完全体——agent 跑远程开发机、人在路上拿浏览器语音喊话，「环境上远程、交互上语音」闭环 / 技巧二：MCP events——server 主动推事件，agent 从隔几分钟问一遍的轮询变「有事喊我」的订阅，CI 失败、日志报错、agent 间等产物三类用法今天就能想 / 彩蛋：明天 12/18 Kimi K3 登陆 Copilot 补 12/14 退休五模型的位，三模型对照 fixture 安排；Jules 剩 14 天
 - 🔥 [「借来的 key 开始被拒载」：Claude 云沙箱昨天悄悄收紧 + Kimi Code 的"远程干活、本地挂机"组合拳](2026/12/2026-12-16-agent-tips.md) —— 12/15 Anthropic 平台更新埋了条易滑过去的：Managed Agents 云沙箱（`limited` 网络）里揣**别的组织** key/token 的调用开始被拒，且**错误分批 reach**——今天没坏不代表明天不坏 / 技巧一：15 分钟自查——沙箱 env 里 grep 外来 key、key 归位于所属 org；长期正解是 12/8 的 workload authorization grants：agent 以自己身份拿 OAuth token 调 MCP，secret 不落地，呼应「默认零凭据」大棋 / 技巧二：Kimi Code 远程组合拳——12/8 Remote SSH（会话跑远程开发机，合盖断网照跑）+ 1.6.0 独立 git worktree（两 agent 并行改一仓库互不踩，按 worktree 提 PR），本地笔记本降级为"遥控器屏" / 彩蛋：12/16 今天 API tracing 连 advisor 内部调用 + compaction token 都能追（压缩烧钱不再是黑盒）；Terraform provider 破坏性更新（string 当 object 比较**不报错**可能静默删资源）；MCP 调用全链路 span；Jules 剩 15 天
 - 🔥 [「Cursor 没了，但也没完全没」：改名 Grok Build 两周后的迁移体检单 + GPT-6.3 Astra 空降默认位](2026/12/2026-12-15-agent-tips.md) —— 11/30 Cursor 正式更名 Grok Build，两周后第一波阵痛期：12/7 起 `@Cursor` 改口 `@Build`（CLI/API 的 `agent` 调用不受影响）、多人 cloud agent 换「团队服务账号」户口——个人 secrets/文件/skills 不再加载要迁团队配置、谁指挥谁认证谁买单 / 订阅隐形分界在 Premium（$30）：以下只能用 Grok 自家模型，Claude/Gemini 等第三方要 Premium 起按 API 牌价另算；legacy 老套餐不强制迁移但续费前算一笔 / 技巧二：12/11 GPT-6.3 Astra 同一天空降 Codex 默认模型 + Copilot GA——脚本不 pin 模型等于把方向盘交给别人，`codex exec --cloud` 脚本化返 JSON 可进 CI（旧 `codex cloud` 已删）；Copilot 按模型 token + 按人 PR 指标上线，ROI 别再拍脑袋 / 彩蛋：Amazon Ergo 1.1T 开权（626GB 起步看看就好）、Claude Code 2.1.346 沙箱连自身程序都只读 `npm ci` 挪沙箱外、Jules 剩 16 天、12/30 Copilot 计费切换倒计时
 
