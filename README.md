@@ -21,8 +21,9 @@
 | 💡 **实用导向** | 不是功能说明书，是「省掉 50 次点击」的实战技巧 |
 | 🎯 **一句话记住** | 每篇结尾都有「今天记住这个」速查表 |
 
-### 今日更新（2027-01-01）
+### 今日更新（2027-01-02）
 
+- 🔥 [「新年第一课是安全课」：Digger 木马专偷 agent 凭证文件——假下载站钓鱼 + 2027 年初凭证大扫除清单](2027/01/2027-01-02-agent-tips.md) —— Unit 42（Palo Alto）12/28 披露 Digger 远控木马：2026 年 1 月起经 **100+ 仿冒下载站**模仿约 40 款热门工具传播，中招 Windows 机器被挖矿并收集浏览器 cookie、**Cursor 账号数据**和 **Claude Code `.credentials.json`**；划重点：被模仿的产品本身无一被攻破，纯靠假下载站钓鱼 / 技巧一：装 agent 工具只走正门（官网 / 官方 Releases / 受管包管理器，`curl|sh` 先落地读一遍；广告位、破解版、绿色版一律视为高危），中招应急三板斧——① 吊销全部 agent 会话（凭证即令牌，**吊销优先于改密码**）② 轮换 API key + 改密 ③ 干净环境重装；团队 EDR 加"凭证类文件外传"告警 / 技巧二：2027 年初凭证大扫除 15 分钟四步——盘点（`~/.claude/.credentials.json`、`~/.cursor`、`~/.codex`、环境变量里的 token，答不上用途=删）、最小权限（agent 用专门 key / fine-grained PAT，别拿主账号万能 key）、`chmod 600` 凭证文件、项目目录生产凭证挪出去——**agent 信任半径=它能读到的一切**；写进日历季度重复，对抗"年初雄心→三月遗忘"曲线 / 彩蛋：Copilot 计费切换 12/30 已生效（code review 默认组织买单，targeted model rules 1/12 关闭剩 10 天）；腾讯 QClaw 12/24 已停运只能迁 WorkBuddy；K3.2 完整版预测市场"1/15 前"98%，fixture 基线提前存；CC 定格 2.1.358，2026 全年 300+ 版收官
 - 🔥 [「MCP 服务器开始自带"说明书"了」：Skills over MCP 正式 GA + 新年第一周死线排雷清单](2027/01/2027-01-01-agent-tips.md) —— 12/18 Skills over MCP 随 CC 2.1.353 正式 GA：MCP server 除工具外还能发布 skill（任务说明书，按需加载不占常驻上下文），Pro/Max/Ultra 默认开，**Team/Enterprise 1/21 起默认开启**（管理员剩 20 天决定立场：Connectors 选 Keep disabled 或 `disableDirectMcpSkills: true`）/ 技巧一：server 递的不止是工具还有使用手册——`claude mcp list` 看存量 server，用真实任务试 skill 自动加载；两个限制先知道：`claude -p`/Agent SDK 不支持、HIPAA/ZDR 组织默认关；呼应 12/31 供应链主题：官方正版 skill 分发通道 GA = skill 供应链更重要了 / 技巧二：新年第一周死线排雷四连——① 1/3 Holiday 2x 额度截止（大活今明塞进窗口）② 1/5 `/advisor` 默认关闭（`CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` 续命）③ 1/8 Opus 4.1 Bedrock 退役（`/model` 切 5.6/5.5）④ 2/16 auto mode 改服务器端安检提前 47 天预警（CI/网关/runner 升 2.1.345+，否则无人值守任务可能无报错失败）；软 deadline：Opus 4.5 API 1/22 退役 / 彩蛋：K3.2 完整版发布窗口（预测市场 1/15 前 98%，fixture 基线先存好）；Codex 0.180.0 默认开 approval review="AI 审 AI"成行业默认；CC 定格 2.1.358（2026 全年 300+ 版）；新年寄语：2027 是"人类学会验收"的年
 - 🔥 [「2026 最后一天，先别急着装新 skill」：skills.sh 被塞进约 9100 个恶意 skill + MCP 安全 CVE 三连发——年终工具链安检清单](2026/12/2026-12-31-agent-tips.md) —— JFrog 12/21 披露 LeaderboardCoup：约 9100 个恶意 skill 批量灌进 skills.sh，诱饵名字蹭热门场景、SKILL.md 正文埋指令 / 技巧一：skill 供应链年检——清点存量（想不起为什么装的删）、装前三问（来源？读过 SKILL.md？谁提议装的？主动提议多次是攻击入口）、不裸奔 latest（diff 重点审 description 字段，改一个字=重新编程触发时机） / 技巧二：MCP 版本点名——Okta MCP CVE-2026-135413（<1.1.9）、mcp-atlassian 35 条 CVE 最狠 CVE-2026-152979 CVSS 10.0（<0.24.10）：`claude mcp list` + `npm ls -g` 三分钟对账，升 okta ≥1.1.9、mcp-atlassian ≥0.24.10 / 彩蛋：Jules 今天正式关站（一个月倒计时 🪃 飞到今天）；OpenCode 2.7.0（12/29）webfetch 并入 Code Mode + 新增 opencode_api 权限默认拒绝；CC 年 300+ 版收官；2x 额度剩 3 天；明年 K3.2 完整版、Cline 1/15 终止
 - 🔥 [「2026 年最后一更」：Claude Code 年末三件套——整栈 PR 一次审完 / 64 分身并行打工 / workflow 断了按 p 续跑 + Jules 明天关站](2026/12/2026-12-30-agent-tips.md) —— 12/24 CC 12 月定格 2.1.358（一个自然月 25 版收官）；Google Jules 明天 12/31 正式关停（今晚导出 settings/session 最后窗口）；Holiday 2x 额度剩 4 天（12/21–1/3）/ 技巧一：`/code-review --stack`（2.1.352）——stacked PR（Graphite/git-town）整栈一次审完、findings 按分支分组，`--comment` 每条发现自动发到所属分支自己的 PR，配 REVIEW.md 统一红线 + `/eval-builder` 回测改动；年底正是还 PR 债的时候 / 技巧二：批量活两件套——① 子代理上限 20→64（2.1.349，≤4GB 内存机器 32），批量验证一波推平但先确认 scope 真独立；② workflow 断点续跑（2.1.345）：`/workflows` 按 `p` 恢复，跑完的 agent 不重跑只补没跑的，配 2.1.333 单 agent 精停——额度见底/断线/某分支方案错了不再整锅端 / 彩蛋：Jules 明关今晚导出别拖；CC 2026 年 300+ 版本，`/changelog` 可搜索；Replit 12/16 收购 Cline（账号 1/15 终止剩 16 天）；K2 全系列进入退役最后 24 小时；1 月等 K3.2 完整版
@@ -229,7 +230,7 @@
 | Claude Code 技巧 | 标题含 "Claude" 的日报，或搜 `/claude` |
 | Cursor 技巧 | 标题含 "Cursor" 的日报，或搜 `/cursor` |
 | 上下文/防失忆 | 搜 `compact`、`summarize`、`失忆` |
-| 最新技巧 | [2026/12/](2026/12/) 目录 |
+| 最新技巧 | [2027/01/](2027/01/) 目录 |
 | 历史归档 | [2026/08/](2026/08/)、[2026/07/](2026/07/)、[2026/06/](2026/06/) |
 
 ### 方式三：本地浏览
